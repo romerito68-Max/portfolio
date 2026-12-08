@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>Giovanny Alexander Romero Agudelo — Research &amp; Engineering Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Additional harmonized surface/accent tokens */
+      --tag-warm-bg: #f5e6c4;
+      --tag-slate-bg: #e4eef2;
+      --tag-pine-bg: #e3efe9;
+      --border-soft: #c8c4b8;
+
+      /* 3. Shared foundation tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Dashboard type scale */
+      --display-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier bars & treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      line-height: 1.3;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .subhead {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      line-height: 1.4;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 68ch;
+      line-height: 1.45;
+    }
+    .prose-lead {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      letter-spacing: 0.06em;
+      display: inline-block;
+    }
+
+    /* Header & Identity grid */
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .contact-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-sm) 0 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+      font-size: 0.875rem;
+    }
+    .contact-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .contact-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .contact-val {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+      font-weight: 500;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-soft);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .copy-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      min-height: 1.2em;
+    }
+
+    /* Audience Lens Bar */
+    .lens-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .lens-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .lens-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .lens-btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-soft);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .lens-btn:hover {
+      background: var(--surface-container);
+    }
+    .lens-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: inset 0 -3px 0 var(--primary-container);
+    }
+    .lens-brief-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .lens-highlights {
+      margin: 0;
+      padding-left: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+
+    /* KPI Figure Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .figure-card-accent {
+      border-top: 3px solid var(--primary-container);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .figure-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Tags / Chips */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+      display: inline-block;
+    }
+    .tag-slate {
+      background: var(--tag-slate-bg);
+      color: var(--secondary);
+    }
+    .tag-pine {
+      background: var(--tag-pine-bg);
+      color: var(--positive);
+    }
+    .tag-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    /* Charts & Scholar Snapshot */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .chart-wrap {
+      position: relative;
+      min-height: 280px;
+      width: 100%;
+      margin-top: var(--space-sm);
+    }
+    .scholar-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .scholar-mini {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .scholar-mini strong {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    /* Case Studies Master-Detail */
+    .case-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.45fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .case-selector-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .case-tab {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      width: 100%;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .case-tab:hover {
+      background: var(--surface-container);
+    }
+    .case-tab[aria-selected="true"] {
+      background: var(--surface-container-low);
+      box-shadow: inset 4px 0 0 var(--secondary), 0 0 0 1px var(--outline);
+    }
+    .case-tab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .case-tab-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+    .case-detail-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .case-grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .case-block {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+    .case-block h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .case-block p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* COACH Fidelity Interactive Model */
+    .coach-lab {
+      margin-top: var(--space-lg);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .coach-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+      align-items: end;
+    }
+    .coach-result-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .score-meter-track {
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      flex: 1 1 220px;
+    }
+    .score-meter-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Filterable Publications & Presentations Table */
+    .filter-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      margin-bottom: var(--space-md);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-group label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+    .field-input, .field-select {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--rounded);
+      width: 100%;
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.pub-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .pub-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+    .pub-table tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.9375rem;
+    }
+    .pub-table tbody tr:hover {
+      background: var(--background);
+    }
+    .pub-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .pub-title-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      line-height: 1.3;
+    }
+    .pub-title-btn:hover {
+      color: var(--secondary);
+      text-decoration: underline;
+    }
+    .pub-citation-drawer {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      font-size: 0.875rem;
+    }
+
+    /* Skills Matrix & Experience */
+    .split-8-4 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .skill-row {
+      border-top: 1px solid var(--outline-variant);
+      padding: var(--space-sm) 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .skill-row:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+    .skill-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .skill-name {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .skill-evidence {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .timeline-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .timeline-item {
+      border-left: 2px solid var(--secondary);
+      padding-left: var(--space-md);
+    }
+    .timeline-date {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Teaching, Leadership & Outreach */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .service-list {
+      list-style: none;
+      margin: var(--space-sm) 0 0 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .service-list li {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+      font-size: 0.9rem;
+    }
+    .service-list li:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: start;
+      gap: var(--space-lg);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .hero-layout,
+      .lens-brief-grid,
+      .analytics-grid,
+      .case-layout,
+      .split-8-4 {
+        grid-template-columns: 1fr;
+      }
+      .filter-toolbar {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .filter-toolbar {
+        grid-template-columns: 1fr;
+      }
+      .scholar-stats-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- SECTION 1: DOSSIER HEADER & IDENTITY -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Research Portfolio Dossier</span>
+          <span class="dossier-meta">Virginia Tech – Wake Forest University SBES · Ph.D. Candidate</span>
+        </div>
+        <span class="dossier-meta">Expected Graduation: April 2027 · Winston-Salem, NC</span>
+      </div>
+
+      <div class="hero-layout">
+        <div>
+          <h1 class="title">Giovanny Alexander Romero Agudelo</h1>
+          <p class="standfirst" id="hero-standfirst">
+            Biomedical Engineering Ph.D. candidate bridging sports biomechanics, head-impact sensor instrumentation, applied machine learning, and community injury-prevention science.
+          </p>
+          <p class="prose-lead" id="hero-summary">
+            Combines multi-sport kinematic data collection (youth football, men’s and women’s artistic gymnastics, youth ice hockey, Olympic equestrian show jumping), automated ML verification pipelines, and mechanical/prosthetic hardware design to advance athlete safety and translational engineering.
+          </p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="copyEmail()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              Copy Email (romerito68@gmail.com)
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="copyAudienceBrief()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Active Audience Brief
+            </button>
+            <span class="copy-feedback" id="copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <aside class="aside-box" aria-label="Candidate Credentials and Contact">
+          <span class="figure-label">Candidate Snapshot</span>
+          <ul class="contact-list">
+            <li class="contact-item">
+              <span class="contact-label">Contact Email</span>
+              <span class="contact-val">romerito68@gmail.com</span>
+            </li>
+            <li class="contact-item">
+              <span class="contact-label">Phone / Base</span>
+              <span class="contact-val">(336) 817-0157 · Winston-Salem, NC</span>
+            </li>
+            <li class="contact-item">
+              <span class="contact-label">Ph.D. Expected</span>
+              <span class="contact-val">April 2027 (VT–WFU SBES)</span>
+            </li>
+            <li class="contact-item">
+              <span class="contact-label">Advisors</span>
+              <span class="contact-val">J. Urban, Ph.D., MPH · J. Stitzel, Ph.D.</span>
+            </li>
+            <li class="contact-item">
+              <span class="contact-label">Languages</span>
+              <span class="contact-val">Spanish (Native), English, German (B1)</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </header>
+
+    <!-- SECTION 2: AUDIENCE LENS SELECTOR -->
+    <section aria-labelledby="lens-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 · Target Audience Lens</span>
+          <span class="dossier-meta">Tailor positioning, metrics, and dossier emphasis</span>
+        </div>
+        <span class="dossier-meta" id="active-lens-label">Active: All Tracks Overview</span>
+      </div>
+
+      <div class="lens-panel">
+        <div class="lens-header">
+          <div>
+            <h2 class="section-title" id="lens-heading">Select Reviewer Perspective</h2>
+            <p style="margin:0; color:var(--on-surface-variant); font-size:0.9rem;">
+              Switch between hiring and academic review tracks to prioritize relevant case studies, publications, and technical competencies.
+            </p>
+          </div>
+          <div class="lens-tabs" role="group" aria-label="Target Audience Filter">
+            <button type="button" class="lens-btn" data-lens="all" aria-pressed="true" onclick="setAudienceLens('all')">All Tracks</button>
+            <button type="button" class="lens-btn" data-lens="sports" aria-pressed="false" onclick="setAudienceLens('sports')">Sports Analytics &amp; ML</button>
+            <button type="button" class="lens-btn" data-lens="biomed" aria-pressed="false" onclick="setAudienceLens('biomed')">Biomedical &amp; Hardware R&amp;D</button>
+            <button type="button" class="lens-btn" data-lens="faculty" aria-pressed="false" onclick="setAudienceLens('faculty')">Faculty &amp; Postdoc</button>
+          </div>
+        </div>
+
+        <div class="lens-brief-grid" id="lens-brief-container">
+          <div>
+            <span class="figure-label" id="lens-brief-kicker">Integrated Research &amp; Engineering Dossier</span>
+            <h3 style="font-family:var(--font-headline); margin:0 0 var(--space-xs) 0; font-size:1.25rem;" id="lens-brief-title">
+              Translational Biomechanics, Applied ML &amp; Academic Leadership
+            </h3>
+            <p style="margin:0; font-size:0.9375rem;" id="lens-brief-body">
+              Across 4+ years at the Virginia Tech–Wake Forest University School of Biomedical Engineering and Sciences and earlier engineering research in Colombia, Giovanny connects sensor hardware deployment, high-frequency signal processing, machine learning classification, and community-level implementation science.
+            </p>
+          </div>
+          <div>
+            <span class="figure-label">Priority Evidence for This Reviewer</span>
+            <ul class="lens-highlights" id="lens-brief-bullets">
+              <li><strong>ML &amp; Time-Series Analytics:</strong> First-author <em>Scientific Reports</em> (2026) pipeline classifying youth football head acceleration events.</li>
+              <li><strong>Sensors &amp; Hardware R&amp;D:</strong> Prevent Biometrics V2 iMG field deployment &amp; IEEE (2021) passive-actuator transtibial prosthetic foot design.</li>
+              <li><strong>Academic &amp; D&amp;I Rigor:</strong> 9 Scholar-indexed works, 7 podium presentations, NIH-funded COACH evaluation, and university engineering TA experience.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: HEADLINE KPI METRICS -->
+    <section aria-label="Headline Portfolio Metrics">
+      <div class="kpi-grid" id="kpi-grid">
+        <article class="figure-card figure-card-accent">
+          <span class="figure-label" id="kpi-1-label">Doctoral Milestone</span>
+          <p class="value" id="kpi-1-val">April 2027</p>
+          <p class="figure-note" id="kpi-1-note">Expected Ph.D. in Biomedical Engineering (VT–WFU SBES); M.Sc. completed May 2024</p>
+        </article>
+        <article class="figure-card">
+          <span class="figure-label" id="kpi-2-label">Indexed Scholarly Works</span>
+          <p class="value" id="kpi-2-val">9 Works</p>
+          <p class="figure-note" id="kpi-2-note">3 first-author journal articles (2025–2026) across Scientific Reports, JSS, and JAB</p>
+        </article>
+        <article class="figure-card">
+          <span class="figure-label" id="kpi-3-label">Podium Presentations</span>
+          <p class="value" id="kpi-3-val">7 Talks</p>
+          <p class="figure-note" id="kpi-3-note">World Congress of Biomechanics (2026), IOC (2024), Pediatric Brain Injury (2026), BMES, IEEE</p>
+        </article>
+        <article class="figure-card">
+          <span class="figure-label" id="kpi-4-label">Empirical Cohorts</span>
+          <p class="value" id="kpi-4-val">4 Sports</p>
+          <p class="figure-note" id="kpi-4-note">Youth football (7 teams, n=115 athletes), artistic gymnastics, youth ice hockey, Olympic equestrian</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ANALYTICS & GOOGLE SCHOLAR PROFILE -->
+    <section aria-labelledby="analytics-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 · Quantitative Record</span>
+          <span class="dossier-meta">Publication cadence, cohort scope &amp; Google Scholar profile</span>
+        </div>
+        <span class="dossier-meta">Source: Google Scholar &amp; CV (Verified 2026)</span>
+      </div>
+
+      <h2 class="section-title" id="analytics-heading">Research Trajectory &amp; Multi-Sport Empirical Footprint</h2>
+
+      <div class="analytics-grid">
+        <div class="figure-card">
+          <span class="figure-label">Annual Output Mix (2021–2026)</span>
+          <h3 style="font-family:var(--font-headline); margin:0; font-size:1.125rem;">Journal Articles, Conference Proceedings &amp; Podium Talks by Year</h3>
+          <div class="chart-wrap">
+            <canvas id="outputChart" aria-label="Bar chart of publications and presentations from 2021 to 2026"></canvas>
+          </div>
+          <p class="figure-note">Counts reflect 9 Google Scholar-indexed outputs (2021–2026) plus 7 documented podium presentations across national and international venues.</p>
+        </div>
+
+        <div class="aside-box" aria-label="Google Scholar and Cohort Breakdown">
+          <span class="figure-label">Google Scholar Citation Profile</span>
+          <h3 style="font-family:var(--font-headline); margin:0 0 var(--space-xs) 0; font-size:1.125rem;">Wake Forest School of Medicine Profile</h3>
+          <div class="scholar-stats-row">
+            <div class="scholar-mini">
+              <span class="figure-label">Citations</span>
+              <strong>3</strong>
+              <span style="font-size:0.75rem; color:var(--on-surface-variant);">2025–2026</span>
+            </div>
+            <div class="scholar-mini">
+              <span class="figure-label">h-index</span>
+              <strong>1</strong>
+              <span style="font-size:0.75rem; color:var(--on-surface-variant);">Since 2021</span>
+            </div>
+            <div class="scholar-mini">
+              <span class="figure-label">Public Access</span>
+              <strong>2 / 4</strong>
+              <span style="font-size:0.75rem; color:var(--on-surface-variant);">Mandate articles</span>
+            </div>
+          </div>
+
+          <span class="figure-label" style="margin-top:var(--space-md);">COACH Youth Football Cohort Scale (n = 115)</span>
+          <div class="chart-wrap" style="min-height: 190px;">
+            <canvas id="cohortChart" aria-label="Bar chart of youth football athlete sample sizes across 7 teams from 2021 to 2024"></canvas>
+          </div>
+          <p class="figure-note">2021–2022 control teams (n=49) vs. 2023–2024 COACH intervention teams (n=66) instrumented with Prevent Biometrics V2 mouthguards.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CASE STUDIES (NN/G STRUCTURED EXPLORER) -->
+    <section aria-labelledby="cases-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 · Deep-Dive Case Studies</span>
+          <span class="dossier-meta">Problem · Role · Methodology · Trade-offs · Impact</span>
+        </div>
+        <span class="dossier-meta">Select a project to inspect full evidence</span>
+      </div>
+
+      <h2 class="section-title" id="cases-heading">Flagship Research &amp; Engineering Case Studies</h2>
+
+      <div class="case-layout">
+        <div class="case-selector-list" role="tablist" aria-label="Research Case Studies">
+          <button type="button" class="case-tab" role="tab" aria-selected="true" data-case="ml-hae" onclick="selectCaseStudy('ml-hae')">
+            <div class="case-tab-top">
+              <span class="index-num">CASE 01</span>
+              <span class="tag tag-slate">Sports ML · 2026</span>
+            </div>
+            <span class="case-tab-title">ML Classification of Head Acceleration Events in Youth Football</span>
+            <span style="font-size:0.85rem; color:var(--on-surface-variant);">Scientific Reports (2026) · Python / MATLAB / RStudio</span>
+          </button>
+
+          <button type="button" class="case-tab" role="tab" aria-selected="false" data-case="coach-di" onclick="selectCaseStudy('coach-di')">
+            <div class="case-tab-top">
+              <span class="index-num">CASE 02</span>
+              <span class="tag tag-pine">D&amp;I + Sensors · 2023–2026</span>
+            </div>
+            <span class="case-tab-title">COACH Injury Prevention &amp; Implementation Fidelity</span>
+            <span style="font-size:0.85rem; color:var(--on-surface-variant);">NIH K25/R01 · 7 Teams (n=115) · Linear Mixed-Effects</span>
+          </button>
+
+          <button type="button" class="case-tab" role="tab" aria-selected="false" data-case="gym-eq" onclick="selectCaseStudy('gym-eq')">
+            <div class="case-tab-top">
+              <span class="index-num">CASE 03</span>
+              <span class="tag tag-slate">Multi-Sport · 2024–2025</span>
+            </div>
+            <span class="case-tab-title">Artistic Gymnastics &amp; Olympic Equestrian Head Kinematics</span>
+            <span style="font-size:0.85rem; color:var(--on-surface-variant);">JAB &amp; J. Sports Sciences (2025) · IOC Conference (2024)</span>
+          </button>
+
+          <button type="button" class="case-tab" role="tab" aria-selected="false" data-case="prosthesis" onclick="selectCaseStudy('prosthesis')">
+            <div class="case-tab-top">
+              <span class="index-num">CASE 04</span>
+              <span class="tag">Hardware R&amp;D · 2021</span>
+            </div>
+            <span class="case-tab-title">Transtibial Prosthetic Foot with Passive Mechanical Actuator</span>
+            <span style="font-size:0.85rem; color:var(--on-surface-variant);">IEEE Bioengineering Congress (2021) · SolidWorks / UMNG</span>
+          </button>
+        </div>
+
+        <article class="case-detail-panel" id="case-detail-panel" aria-live="polite">
+          <!-- Populated dynamically by renderCaseStudy() -->
+        </article>
+      </div>
+
+      <!-- Interactive COACH Implementation Fidelity Calculator grounded in Romero_Poster_SBES_2.pdf -->
+      <div class="coach-lab" aria-labelledby="coach-lab-heading">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:var(--space-sm);">
+          <div>
+            <span class="figure-label">Interactive Methodology Explorer · From BMES 2025 &amp; SBES Posters</span>
+            <h3 style="font-family:var(--font-headline); margin:0; font-size:1.125rem;" id="coach-lab-heading">
+              COACH Weekly Implementation Fidelity Scorer
+            </h3>
+          </div>
+          <span class="dossier-meta">Formula: Implementation Score % = 100 × (Weekly Sum / Weekly Max)</span>
+        </div>
+        <p style="margin:var(--space-xs) 0 0 0; font-size:0.875rem; color:var(--on-surface-variant); max-width:75ch;">
+          During youth football seasons (Aug–Nov), research staff scored coaches daily across program elements (0 = No implementation, 1 = Partial, 2 = Adequate) alongside NFHS 5-level contact progression (Air, Bags, Control, Bump/Thud, Full Live Action). Adjust practice-week scores below to inspect how team adherence translates to weekly fidelity %.
+        </p>
+
+        <div class="coach-controls-grid">
+          <div class="field-group">
+            <label for="coach-practice-plan">Practice Plan Submission (0–2 per session)</label>
+            <select id="coach-practice-plan" class="field-select" onchange="updateCoachScore()">
+              <option value="2">2 — Adequate (Submitted on schedule)</option>
+              <option value="1">1 — Partial (Late or incomplete)</option>
+              <option value="0">0 — None (Not submitted)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="coach-alt-contact">NFHS Alt. Levels of Contact (0–2)</label>
+            <select id="coach-alt-contact" class="field-select" onchange="updateCoachScore()">
+              <option value="2">2 — Adequate (Air/Bags/Control progression)</option>
+              <option value="1">1 — Partial (Mixed live/non-contact)</option>
+              <option value="0">0 — None (Unstructured live tackling)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="coach-peer-mentor">High School Peer Mentor Check-in (0–2)</label>
+            <select id="coach-peer-mentor" class="field-select" onchange="updateCoachScore()">
+              <option value="2">2 — Adequate (Active mentor coordination)</option>
+              <option value="1" selected>1 — Partial (Occasional contact)</option>
+              <option value="0">0 — None (Communication barrier noted in 11U/12U)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="coach-sessions">Practice Sessions in Week (1–5)</label>
+            <input type="number" id="coach-sessions" class="field-input" min="1" max="5" value="3" oninput="updateCoachScore()">
+          </div>
+        </div>
+
+        <div class="coach-result-bar">
+          <div>
+            <span class="figure-label">Calculated Weekly Fidelity</span>
+            <strong id="coach-score-output" style="font-family:var(--font-headline); font-size:1.5rem; font-variant-numeric:tabular-nums;">83.3%</strong>
+            <span id="coach-score-detail" style="font-family:var(--font-label); font-size:0.75rem; color:var(--on-surface-variant); margin-left:var(--space-sm);">15 / 18 pts</span>
+          </div>
+          <div class="score-meter-track" aria-hidden="true">
+            <div class="score-meter-fill" id="coach-score-bar" style="width:83.3%;"></div>
+          </div>
+          <span class="tag tag-pine" id="coach-score-status">Strong Adherence Band</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: PUBLICATIONS & PRESENTATIONS LEDGER -->
+    <section aria-labelledby="pubs-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 · Complete Output Ledger</span>
+          <span class="dossier-meta">9 Scholar-Indexed Papers + 7 Podium Presentations</span>
+        </div>
+        <span class="dossier-meta" id="pub-count-badge">Showing 16 of 16 records</span>
+      </div>
+
+      <h2 class="section-title" id="pubs-heading">Publications, Conference Abstracts &amp; Podium Presentations</h2>
+
+      <div class="filter-toolbar" role="region" aria-label="Filter Publications and Presentations">
+        <div class="field-group">
+          <label for="pub-search">Search Title, Venue, or Co-Author</label>
+          <input type="search" id="pub-search" class="field-input" placeholder="e.g., gymnastics, football, COACH, prosthetic…" oninput="renderPublications()">
+        </div>
+        <div class="field-group">
+          <label for="pub-type">Output Type</label>
+          <select id="pub-type" class="field-select" onchange="renderPublications()">
+            <option value="all">All Types (16)</option>
+            <option value="journal">Peer-Reviewed Journals (4)</option>
+            <option value="conference">Conference Papers &amp; Abstracts (5)</option>
+            <option value="podium">Podium Presentations (7)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="pub-audience">Audience Track</label>
+          <select id="pub-audience" class="field-select" onchange="renderPublications()">
+            <option value="all">All Tracks</option>
+            <option value="sports">Sports Analytics &amp; ML</option>
+            <option value="biomed">Biomedical &amp; Hardware R&amp;D</option>
+            <option value="faculty">Faculty &amp; Postdoc</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="pub-sort">Sort Order</label>
+          <select id="pub-sort" class="field-select" onchange="renderPublications()">
+            <option value="year-desc">Newest First (2026 → 2021)</option>
+            <option value="citations-desc">Citations (High → Low)</option>
+            <option value="title-asc">Title (A → Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="pub-table">
+          <thead>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col">Title &amp; Venue (Click to Inspect Citation)</th>
+              <th scope="col">Type</th>
+              <th scope="col">Audience Fit</th>
+              <th scope="col">Cited</th>
+            </tr>
+          </thead>
+          <tbody id="pub-tbody">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 7: TECHNICAL MATRIX & ACADEMIC TIMELINE -->
+    <section aria-labelledby="skills-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">05 · Competencies &amp; Credentials</span>
+          <span class="dossier-meta">Evidence-linked skills · Education · Clinical &amp; research roles</span>
+        </div>
+        <span class="dossier-meta">Every skill tied to verifiable artifacts</span>
+      </div>
+
+      <h2 class="section-title" id="skills-heading">Technical Stack &amp; Academic Trajectory</h2>
+
+      <div class="split-8-4">
+        <div class="card-grid" id="skills-grid">
+          <article class="figure-card">
+            <span class="figure-label">Track 01 · Data Science &amp; ML</span>
+            <h3 style="font-family:var(--font-headline); margin:0 0 var(--space-sm) 0; font-size:1.125rem;">Analytics &amp; Modeling</h3>
+            <div class="skill-row">
+              <div class="skill-head">
+                <span class="skill-name">Python, R / RStudio &amp; MATLAB</span>
+                <span class="tag tag-slate">Core Stack</span>
+              </div>
+              <span class="skill-evidence">Applied across all multi-sport kinematic, time-series, and sensor datasets (2020–2026).</span>
+            </div>
+            <div class="skill-row">
+              <div class="skill-head">
+                <span class="skill-name">ML Classification Pipelines</span>
+                <span class="tag tag-slate">Scientific Reports</span>
+              </div>
+              <span class="skill-evidence">Automated Head Acceleration Event classification reducing manual video verification burden (2026).</span>
+            </div>
+            <div class="skill-row">
+              <div class="skill-head">
+                <span class="skill-name">Linear Mixed-Effects &amp; Statistical Modeling</span>
+                <span class="tag tag-slate">WCB 2026</span>
+              </div>
+              <span class="skill-evidence">Modeled HAEs vs. live tackling minutes with player &amp; team random effects across 7 football teams.</span>
+            </div>
+          </article>
+
+          <article class="figure-card">
+            <span class="figure-label">Track 02 · Biomechanics &amp; Hardware R&amp;D</span>
+            <h3 style="font-family:var(--font-headline); margin:0 0 var(--space-sm) 0; font-size:1.125rem;">Sensors, CAD &amp; Clinical Engineering</h3>
+            <div class="skill-row">
+              <div class="skill-head">
+                <span class="skill-name">Wearable Sensor Instrumentation</span>
+                <span class="tag tag-pine">Prevent V2 iMG</span>
+              </div>
+              <span class="skill-evidence">Field deployment &amp; video synchronization of accelerometer/gyroscope mouthguards in live sport.</span>
+            </div>
+            <div class="skill-row">
+              <div class="skill-head">
+                <span class="skill-name">SolidWorks, LabVIEW, MultiSIM, Proteus</span>
+                <span class="tag">Hardware CAD</span>
+              </div>
+              <span class="skill-evidence">Mechanical/system design for passive-actuator transtibial prosthetic foot (IEEE 2021).</span>
+            </div>
+            <div class="skill-row">
+              <div class="skill-head">
+                <span class="skill-name">Hospital Clinical Engineering</span>
+                <span class="tag">Villavicencio E.S.E.</span>
+              </div>
+              <span class="skill-evidence">Clinical engineering operations &amp; multidisciplinary hospital device support (06/2021–12/2021).</span>
+            </div>
+          </article>
+        </div>
+
+        <aside class="aside-box" aria-labelledby="timeline-heading">
+          <span class="figure-label">Education &amp; Appointments</span>
+          <h3 style="font-family:var(--font-headline); margin:0 0 var(--space-md) 0; font-size:1.125rem;" id="timeline-heading">Chronological Record</h3>
+          <div class="timeline-list">
+            <div class="timeline-item">
+              <span class="timeline-date">05/2024 – Expected 04/2027</span>
+              <div style="font-weight:600;">Ph.D. in Biomedical Engineering</div>
+              <div style="font-size:0.85rem; color:var(--on-surface-variant);">Virginia Tech – Wake Forest University SBES · Advisors: J. Urban, J. Stitzel</div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-date">08/2022 – Present</span>
+              <div style="font-weight:600;">Graduate Research Associate</div>
+              <div style="font-size:0.85rem; color:var(--on-surface-variant);">VT–WFU SBES · Youth football, gymnastics, hockey &amp; equestrian biomechanics</div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-date">08/2022 – 05/2024</span>
+              <div style="font-weight:600;">M.Sc. in Biomedical Engineering</div>
+              <div style="font-size:0.85rem; color:var(--on-surface-variant);">Virginia Tech – Wake Forest University SBES</div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-date">06/2021 – 12/2021</span>
+              <div style="font-weight:600;">Biomedical Engineering Intern</div>
+              <div style="font-size:0.85rem; color:var(--on-surface-variant);">Hospital Departamental de Villavicencio E.S.E., Colombia</div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-date">01/2017 – 12/2021</span>
+              <div style="font-weight:600;">B.S. in Biomedical Engineering</div>
+              <div style="font-size:0.85rem; color:var(--on-surface-variant);">Universidad Militar Nueva Granada (UMNG) · Research Asst. (2020–2022)</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 8: TEACHING, LEADERSHIP & OUTREACH (FACULTY PORTFOLIO PILLAR) -->
+    <section aria-labelledby="service-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">06 · Teaching, Leadership &amp; Outreach</span>
+          <span class="dossier-meta">Pedagogy · Governance · Community STEM Engagement</span>
+        </div>
+        <span class="dossier-meta">Faculty &amp; Postdoc Dossier Pillar</span>
+      </div>
+
+      <h2 class="section-title" id="service-heading">Academic Citizenship, Mentorship &amp; Public Science</h2>
+
+      <div class="service-grid">
+        <article class="figure-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="index-num">01 · TEACHING</span>
+            <span class="tag tag-slate">Wake Forest Univ.</span>
+          </div>
+          <h3 style="font-family:var(--font-headline); margin:var(--space-sm) 0 0 0; font-size:1.125rem;">Engineering Instruction &amp; Lab Mentorship</h3>
+          <ul class="service-list">
+            <li>
+              <strong>Teaching Assistant — Transport Phenomena</strong><br>
+              <span style="color:var(--on-surface-variant);">Wake Forest University Dept. of Engineering (10/2022 – 12/2024). Guided undergraduate mastery of transport mechanics, quantitative modeling, and technical communication.</span>
+            </li>
+            <li>
+              <strong>Teaching Assistant — Biofluid Mechanics</strong><br>
+              <span style="color:var(--on-surface-variant);">Wake Forest University Dept. of Engineering (09/2023 – 12/2023). Supported fluid mechanics problem-solving and experimental lab instruction.</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="index-num">02 · LEADERSHIP</span>
+            <span class="tag tag-gold">Executive Roles</span>
+          </div>
+          <h3 style="font-family:var(--font-headline); margin:var(--space-sm) 0 0 0; font-size:1.125rem;">Scientific &amp; Student Governance</h3>
+          <ul class="service-list">
+            <li>
+              <strong>President (09/2024 – 09/2025) &amp; Vice-President (08/2023 – 09/2024)</strong><br>
+              <span style="color:var(--on-surface-variant);">Biomedical Engineering Society (BMES) Student Organization, Wake Forest School of Medicine.</span>
+            </li>
+            <li>
+              <strong>Alumni Representative (07/2022 – 08/2025)</strong><br>
+              <span style="color:var(--on-surface-variant);">Universidad Militar Nueva Granada, Colombia.</span>
+            </li>
+            <li>
+              <strong>President (01/2021 – 12/2021)</strong><br>
+              <span style="color:var(--on-surface-variant);">Red Colombiana de Estudiantes de Ingeniería Biomédica y Bioingeniería (REDCOLBI).</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="index-num">03 · OUTREACH</span>
+            <span class="tag tag-pine">Winston-Salem &amp; Colombia</span>
+          </div>
+          <h3 style="font-family:var(--font-headline); margin:var(--space-sm) 0 0 0; font-size:1.125rem;">K–12 STEM &amp; Community Service</h3>
+          <ul class="service-list">
+            <li><strong>Atkins STEM Career Expo</strong> — Atkins Academic &amp; Technology High School (04/2025)</li>
+            <li><strong>Elementary STEM Outreach</strong> — Old Richmond Elementary (02/2025, 04/2024) &amp; Union Cross Science Night (04/2023)</li>
+            <li><strong>Brain Awareness Day</strong> — Kaleideum North Children’s Science Museum, Winston-Salem, NC (03/2023)</li>
+            <li><strong>Community Volunteer</strong> — Federación Orinoquense de ONG’s (FEDEORO) (01/2015 – 06/2022)</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOOTER / DOSSIER PROVENANCE -->
+    <footer class="dossier-footer">
+      <div>
+        <span class="dossier-pill">Contact &amp; Availability</span>
+        <p style="margin:var(--space-sm) 0 0 0; font-weight:600;">
+          Giovanny Alexander Romero Agudelo · Ph.D. Candidate (Expected April 2027)
+        </p>
+        <p style="margin:var(--space-xs) 0 0 0; color:var(--on-surface-variant); font-size:0.875rem;">
+          Email: <span style="font-family:var(--font-label); color:var(--on-surface);">romerito68@gmail.com</span> · Phone: <span style="font-family:var(--font-label);">(336) 817-0157</span> · Winston-Salem, NC, USA
+        </p>
+      </div>
+      <div style="max-width:48ch;">
+        <span class="figure-label">Source Grounding &amp; Assessment Alignment</span>
+        <p style="margin:0; font-size:0.8125rem; color:var(--on-surface-variant);">
+          Compiled from candidate CV and role-tailored resumes, Google Scholar profile, BMES/SBES conference abstracts and posters, and NN/G &amp; DORA responsible research portfolio frameworks.
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA LAYER (All strings in backticks per Defensive JS guidelines)
+    // =========================================================================
+    var currentLens = `all`;
+    var currentCaseId = `ml-hae`;
+    var expandedPubId = null;
+
+    var LENS_CONTENT = {
+      all: {
+        label: `All Tracks Overview`,
+        standfirst: `Biomedical Engineering Ph.D. candidate bridging sports biomechanics, head-impact sensor instrumentation, applied machine learning, and community injury-prevention science.`,
+        summary: `Combines multi-sport kinematic data collection (youth football, men's and women's artistic gymnastics, youth ice hockey, Olympic equestrian show jumping), automated ML verification pipelines, and mechanical/prosthetic hardware design to advance athlete safety and translational engineering.`,
+        kicker: `Integrated Research & Engineering Dossier`,
+        title: `Translational Biomechanics, Applied ML & Academic Leadership`,
+        body: `Across 4+ years at the Virginia Tech–Wake Forest University School of Biomedical Engineering and Sciences and earlier engineering research in Colombia, Giovanny connects sensor hardware deployment, high-frequency signal processing, machine learning classification, and community-level implementation science.`,
+        bullets: [
+          `<strong>ML &amp; Time-Series Analytics:</strong> First-author <em>Scientific Reports</em> (2026) pipeline classifying youth football head acceleration events.`,
+          `<strong>Sensors &amp; Hardware R&amp;D:</strong> Prevent Biometrics V2 iMG field deployment &amp; IEEE (2021) passive-actuator transtibial prosthetic foot design.`,
+          `<strong>Academic &amp; D&amp;I Rigor:</strong> 9 Scholar-indexed works, 7 podium presentations, NIH-funded COACH evaluation, and university engineering TA experience.`
+        ],
+        kpis: [
+          { label: `Doctoral Milestone`, val: `April 2027`, note: `Expected Ph.D. in Biomedical Engineering (VT–WFU SBES); M.Sc. completed May 2024` },
+          { label: `Indexed Scholarly Works`, val: `9 Works`, note: `3 first-author journal articles (2025–2026) across Scientific Reports, JSS, and JAB` },
+          { label: `Podium Presentations`, val: `7 Talks`, note: `World Congress of Biomechanics (2026), IOC (2024), Pediatric Brain Injury (2026), BMES, IEEE` },
+          { label: `Empirical Cohorts`, val: `4 Sports`, note: `Youth football (7 teams, n=115 athletes), artistic gymnastics, youth ice hockey, Olympic equestrian` }
+        ],
+        defaultCase: `ml-hae`
+      },
+      sports: {
+        label: `Sports Analytics & ML`,
+        standfirst: `Applied machine learning and time-series kinematic scientist engineering automated sensor classification and statistical risk models for athlete performance and injury prevention.`,
+        summary: `Specializes in transforming noisy wearable sensor streams and multi-sport biomechanical datasets into reproducible insights using Python, R/RStudio, and MATLAB—proven by an automated youth football head-impact classifier (Scientific Reports, 2026) and multi-season linear mixed-effects models.`,
+        kicker: `Sports Analytics & Machine Learning Brief`,
+        title: `Automated Sensor Classification & Multi-Sport Kinematic Modeling`,
+        body: `Designed end-to-end signal processing and supervised ML pipelines that eliminate manual video-review bottlenecks in high-frequency sports telemetry, paired with hierarchical statistical modeling across 115 football athletes, elite gymnasts, youth ice hockey players, and an Olympic equestrian.`,
+        bullets: [
+          `<strong>Automated ML Verification:</strong> Built classification models for Head Acceleration Events in youth football (<em>Scientific Reports</em>, 2026).`,
+          `<strong>Mixed-Effects Modeling:</strong> Modeled live tackling minutes vs. HAE exposure across 7 teams (2021–2024) with player/team random effects.`,
+          `<strong>Production Research Stack:</strong> Reproducible Python, R/RStudio, and MATLAB workflows handling high-frequency kinematic time series.`
+        ],
+        kpis: [
+          { label: `Expected Ph.D. Completion`, val: `April 2027`, note: `Available for Sports Data Science & Applied ML roles in 2027` },
+          { label: `ML Impact Paper`, val: `2026`, note: `First-author ML classification of head acceleration events in Scientific Reports` },
+          { label: `Multi-Sport Telemetry`, val: `4 Sports`, note: `Football (7 teams, n=115), gymnastics, ice hockey (JSCR 2026), equestrian (IOC 2024)` },
+          { label: `Core Analytics Stack`, val: `Py / R / MAT`, note: `Python, R/RStudio, MATLAB, supervised ML classification, linear mixed-effects models` }
+        ],
+        defaultCase: `ml-hae`
+      },
+      biomed: {
+        label: `Biomedical & Hardware R&D`,
+        standfirst: `Biomedical engineer uniting wearable sensor instrumentation, head-impact biomechanics, CAD mechanical/actuator design, and clinical hospital engineering.`,
+        summary: `Bridges experimental study design, Prevent Biometrics V2 instrumented mouthguard validation (accelerometer + gyroscope), SolidWorks prosthetic actuator development (IEEE 2021), and multidisciplinary hospital engineering to deliver human-centered safety and medical device R&D.`,
+        kicker: `Biomedical & Hardware R&D Brief`,
+        title: `Wearable Sensor Instrumentation, Prosthetic Design & Translational R&D`,
+        body: `From designing a passive-actuator transtibial prosthetic foot in Colombia and supporting clinical operations at Hospital Departamental de Villavicencio E.S.E. to leading field sensor deployments across contact and acrobatic sports, Giovanny executes full hardware-to-data validation cycles.`,
+        bullets: [
+          `<strong>Wearable Instrumentation:</strong> Deployed Prevent Biometrics V2 iMGs (accelerometer + gyroscope) across multi-year field trials.`,
+          `<strong>Mechanical &amp; Hardware CAD:</strong> Designed passive-actuator transtibial prosthetic foot in SolidWorks; fluent in LabVIEW, MultiSIM, Proteus.`,
+          `<strong>Clinical &amp; Translational Focus:</strong> Hospital engineering internship plus NIH-supported injury-prevention device validation.`
+        ],
+        kpis: [
+          { label: `Expected Ph.D. Completion`, val: `April 2027`, note: `Biomedical Engineering Ph.D. Candidate, VT–WFU SBES` },
+          { label: `Prosthetic R&D Output`, val: `IEEE 2021`, note: `Passive-actuator transtibial prosthetic foot design & prototype engineering` },
+          { label: `Sensor Field Deployment`, val: `115+ Athletes`, note: `Instrumented mouthguards (accelerometer + gyroscope) synchronized with multi-angle video` },
+          { label: `Engineering Toolset`, val: `CAD & Lab`, note: `SolidWorks, LabVIEW, MultiSIM, Proteus, MATLAB, experimental study design` }
+        ],
+        defaultCase: `prosthesis`
+      },
+      faculty: {
+        label: `Faculty & Postdoc`,
+        standfirst: `Independent biomedical researcher uniting NIH-funded biomechanical & implementation science, 9 Scholar-indexed works, 7 podium presentations, university teaching, and STEM leadership.`,
+        summary: `Prepared for postdoctoral fellowships and faculty-track appointments with a coherent research agenda: integrating wearable biomechanics, applied machine learning, and community Dissemination & Implementation (D&I) science to reduce head-impact injury risk across diverse athletic populations.`,
+        kicker: `Faculty & Postdoc Application Dossier`,
+        title: `Research Narrative, Pedagogical Record & Institutional Citizenship`,
+        body: `Following best practices for competitive academic portfolios, this dossier pairs empirical productivity (3 first-author journal papers in 2025–2026; 7 international/national podium talks) with funded team-science experience (NIH K25HD101686 & R01HD116966), two years of engineering TA instruction, and elected leadership in BMES and REDCOLBI.`,
+        bullets: [
+          `<strong>Research Trajectory:</strong> Converges biomechanical measurement, ML automation, and PRISM/COACH D&amp;I science (2025–2026).`,
+          `<strong>Teaching Portfolio:</strong> Engineering TA for Transport Phenomena (2022–2024) and Biofluid Mechanics (2023) at Wake Forest University.`,
+          `<strong>Service &amp; DEI Outreach:</strong> President/VP of WFU BMES, President of REDCOLBI, Brain Awareness Day &amp; K–12 STEM outreach.`
+        ],
+        kpis: [
+          { label: `Ph.D. Defense Window`, val: `April 2027`, note: `Advised by Dr. Jillian Urban & Dr. Joel Stitzel (VT–WFU SBES)` },
+          { label: `Scholar Record`, val: `9 Works`, note: `3 first-author peer-reviewed papers (2025–2026); 3 citations, h-index 1` },
+          { label: `Podium & Invited Talks`, val: `7 Podiums`, note: `WCB (2026), Pediatric Brain Injury (2026), BMES (2025), TBI Conf (2024), IOC (2024)` },
+          { label: `Teaching & Governance`, val: `2 Courses / 2x Pres.`, note: `Transport Phenomena & Biofluid Mechanics TA; President of BMES WFU & REDCOLBI` }
+        ],
+        defaultCase: `coach-di`
+      }
+    };
+
+    var CASE_STUDIES = {
+      'ml-hae': {
+        index: `CASE 01`,
+        badge: `Sports Analytics & ML · Scientific Reports (2026)`,
+        title: `Reducing Video Verification Burden via ML Classification of Head Acceleration Events`,
+        collaborators: `G. A. Romero A., J. Cherian, N. S. Pritchard, J. D. Stitzel, L. C. Wu, R. S. McGinnis, et al.`,
+        credit: [`Conceptualization`, `Methodology`, `Software`, `Formal Analysis`, `Writing – Original Draft`],
+        problem: `Instrumented mouthguards (iMGs) deployed in youth tackle football record thousands of candidate sensor triggers across practices and games—many caused by non-impact artifacts (mouthguard handling, chewing, or spurious motion). Manual frame-by-frame video verification is labor-intensive and limits multi-team scalability.`,
+        role: `First author and lead analyst. Built automated preprocessing, kinematic feature extraction, and supervised machine learning classification pipelines in Python, MATLAB, and RStudio, collaborating across Wake Forest, Virginia Tech, and external sensor/ML co-authors.`,
+        solution: `Trained and validated supervised ML classifiers on video-verified youth football kinematic time-series waveforms to separate true on-field Head Acceleration Events (HAEs) from false triggers before human review.`,
+        challenges: `Balancing high sensitivity (never missing true high-magnitude head impacts) against specificity across varied youth age divisions (11U–13U) and sensor coupling noise without overfitting to single-team dynamics.`,
+        impact: `Published in Scientific Reports (2026). Substantially reduced manual video verification workload for research staff, accelerating multi-season injury-prevention evaluations across community youth football leagues.`,
+        learnings: `Automated signal verification must remain tightly coupled to physical video ground-truthing protocols; interpretable kinematic features help biomechanics and sports-science teams trust model screening decisions.`
+      },
+      'coach-di': {
+        index: `CASE 02`,
+        badge: `NIH-Funded D&I + Biomechanics · WCB 2026 & BMES 2025`,
+        title: `COACH Intervention Fidelity & Live Tackling Head Impact Exposure in Youth Football`,
+        collaborators: `G. A. Romero A., W. S. Carter, N. S. Pritchard, G. D. Bullock, J. B. Moore, T. D. Holcomb, M. E. Marks, C. M. Miles, J. Register-Mihalik, J. D. Stitzel, K. L. Foley, J. E. Urban`,
+        credit: [`Investigation`, `Data Curation`, `Formal Analysis`, `Visualization`, `Writing – Original Draft`],
+        problem: `Evidence-based contact guidelines (such as NFHS five-level practice progressions: Air, Bags, Control, Bump/Thud, Full Live Action) often fail to reduce athlete head exposure unless community coaches adopt and sustain them with high implementation fidelity.`,
+        role: `Lead doctoral researcher bridging biomechanical field acquisition and Dissemination & Implementation (D&I) analytics under NIH NICHD grants (K25HD101686, R01HD116966).`,
+        solution: `Evaluated 7 youth football teams across 2021–2024 (n = 115 athletes: 2021–2022 controls [13U n=17, 12U n=18, 13U n=14]; 2023–2024 COACH interventions [12U n=14, 13U n=21, 11U n=15, 12U n=16]) wearing Prevent Biometrics V2 iMGs. Scored daily coach adherence (0/1/2) and applied linear mixed-effects models (random effects for player & team) relating HAEs per player exposure to live tackling minutes and intervention status.`,
+        challenges: `Real-world community sports barriers included delayed coach participation at season start (11U) and inconsistent communication with high school peer mentors (11U & 12U), creating week-to-week fidelity variance.`,
+        impact: `Presented as podium talks at the 10th World Congress of Biomechanics (2026), 6th Biennial Conference on Pediatric Brain Injury (2026), and BMES Annual Meeting (2025), alongside two D&I Conference studies applying PRISM.`,
+        learnings: `Organizational leadership buy-in, pre-season coach clinics, and active peer mentorship are decisive predictors of whether biomechanical safety guidelines translate into measurable reductions in live tackling exposure.`
+      },
+      'gym-eq': {
+        index: `CASE 03`,
+        badge: `Multi-Sport Biomechanics · JAB & J. Sports Sciences (2025)`,
+        title: `Head Kinematics Across Artistic Gymnastics Skill Progressions & Olympic Show Jumping`,
+        collaborators: `G. A. Romero A., N. S. Pritchard, K. M. Brandt, G. S. Bullock, A. G. Peluso, D. W. Kruse, C. M. Miles, J. B. Moore, J. Agee, C. Young, J. D. Stitzel, J. E. Urban`,
+        credit: [`Conceptualization`, `Investigation`, `Formal Analysis`, `Visualization`, `Writing – Original Draft`],
+        problem: `Over 4.2 million U.S. athletes participate in gymnastics (a high-risk concussion sport), yet quantitative head-loading benchmarks across men's vs. women's common skills, progressive skill pathways, and high-level equestrian show jumping phases were virtually absent.`,
+        role: `First author on two 2025 peer-reviewed journal articles and podium presenter at the 7th IOC World Conference (2024) and 14th Annual TBI Conference (2024), partnering with USA Gymnastics medical staff, orthopaedic clinicians, physical therapists, and local clubs.`,
+        solution: `Captured and analyzed linear and rotational head kinematic exposure across women's and men's artistic gymnastics common skills, men's skill progression pathways, and an Olympic-level equestrian athlete's sub-concussive head acceleration events segmented by show-jumping phase.`,
+        challenges: `Non-helmeted, high-DOF acrobatic and equestrian motions introduce unique sensor coupling and skill-segmentation challenges compared to helmeted collision sports.`,
+        impact: `Published in Journal of Applied Biomechanics (2025, 41(4):353–366) and Journal of Sports Sciences (2025, 43(23):2874–2887), accruing the portfolio's first 3 Scholar citations and establishing baseline kinematic profiles for non-collision high-risk sports.`,
+        learnings: `Comparing sex-specific skills and progression ladders reveals subtle cumulative sub-concussive loading mechanisms that binary concussion incidence tracking overlooks.`
+      },
+      'prosthesis': {
+        index: `CASE 04`,
+        badge: `Biomedical & Hardware R&D · IEEE (2021) & Clinical Internship`,
+        title: `Transtibial Prosthetic Foot with Passive Mechanical Actuator & Clinical Operations`,
+        collaborators: `G. A. Romero Agudelo, E. M. Ruda, R. D. H. Beleño, A. F. Duarte (Universidad Militar Nueva Granada)`,
+        credit: [`Conceptualization`, `Methodology`, `Hardware Design`, `Validation`, `Writing – Original Draft`],
+        problem: `Standard passive prosthetic feet limit energy return and adaptability across terrain/gait phases, whereas microprocessor-controlled active prostheses remain cost-prohibitive in many clinical settings.`,
+        role: `Undergraduate biomedical engineering lead researcher and capstone designer at Universidad Militar Nueva Granada (2020–2022), complemented by a 6-month Biomedical Engineering Internship at Hospital Departamental de Villavicencio E.S.E. (06/2021–12/2021).`,
+        solution: `Engineered a transtibial prosthetic foot architecture integrating a passive mechanical actuator modeled in SolidWorks to improve mechanical compliance and gait response without external battery/motor overhead.`,
+        challenges: `Balancing structural durability, compact anatomical packaging, and mechanical actuation efficiency under realistic amputee gait loading constraints.`,
+        impact: `Presented at the 2021 IEEE 2nd International Congress of Biomedical Engineering and Bioengineering and published in Investigaciones Para, laying the mechanical and clinical engineering foundation for doctoral sensor/biomechanics R&D.`,
+        learnings: `Grounded hardware design requires early alignment with clinical realities—insights reinforced through hospital engineering operations alongside multidisciplinary healthcare staff.`
+      }
+    };
+
+    var PUBLICATIONS = [
+      {
+        id: `p1`,
+        year: 2026,
+        title: `Reducing Video Verification Burden: Machine Learning Classification of Head Acceleration Events in Youth Football`,
+        authors: `Romero A., G. A., Cherian, J., Pritchard, N. S., Stitzel, J. D., Wu, L. C., McGinnis, R. S., et al.`,
+        venue: `Scientific Reports`,
+        type: `journal`,
+        audiences: [`sports`, `biomed`, `faculty`],
+        citations: 0,
+        note: `First-author journal publication developing supervised ML classifiers to automate iMG video verification workflows.`
+      },
+      {
+        id: `p2`,
+        year: 2026,
+        title: `Physical Performance and Head Impact Exposure in Boys' Youth Ice Hockey`,
+        authors: `Swenson, A. G., Smith, C. D., Cavallero, N. J., Romero, G. A., Pritchard, N. S., et al.`,
+        venue: `Journal of Strength & Conditioning Research`,
+        type: `journal`,
+        audiences: [`sports`, `faculty`],
+        citations: 0,
+        note: `Co-authored empirical investigation linking physical performance metrics and head impact exposure in youth ice hockey.`
+      },
+      {
+        id: `p3`,
+        year: 2026,
+        title: `Evaluating COACH: Time in Live Tackling Drills and Associated Head Acceleration Events in Youth Football`,
+        authors: `Romero A., G. A., Carter, W. S., Pritchard, N. S., Bullock, G. D., Moore, J. B., Urban, J. E., et al.`,
+        venue: `10th World Congress of Biomechanics, Vancouver, Canada (07/2026)`,
+        type: `podium`,
+        audiences: [`sports`, `biomed`, `faculty`],
+        citations: 0,
+        note: `International podium presentation modeling live tackling minutes vs. HAEs across 7 youth football teams (n=115) using linear mixed-effects models.`
+      },
+      {
+        id: `p4`,
+        year: 2026,
+        title: `Examining the Impact of Implementation Fidelity on Head Acceleration Outcomes in Youth Tackle Football`,
+        authors: `Romero A., G. A., et al.`,
+        venue: `6th Biennial Conference on Pediatric Brain Injury, Calgary, Alberta, Canada (04/2026)`,
+        type: `podium`,
+        audiences: [`sports`, `faculty`],
+        citations: 0,
+        note: `Podium talk linking weekly COACH implementation fidelity scores directly to athlete head acceleration exposure.`
+      },
+      {
+        id: `p5`,
+        year: 2025,
+        title: `Differences in Head Kinematics Experienced by Women's and Men's Artistic Gymnasts During Common Skills`,
+        authors: `Romero Agudelo, G. A., Pritchard, N. S., Brandt, K. M., Bullock, G. S., Peluso, A. G., et al.`,
+        venue: `Journal of Applied Biomechanics, 41(4), 353–366`,
+        type: `journal`,
+        audiences: [`biomed`, `sports`, `faculty`],
+        citations: 2,
+        note: `First-author comparative biomechanics study quantifying sex-specific head kinematic profiles across shared gymnastics skills.`
+      },
+      {
+        id: `p6`,
+        year: 2025,
+        title: `Skill Progression Pathways and Head Kinematics in Men's Artistic Gymnastics`,
+        authors: `Romero A., G. A., Pritchard, N. S., Brandt, K. M., Bullock, G. S., Peluso, A. G., et al.`,
+        venue: `Journal of Sports Sciences, 43(23), 2874–2887`,
+        type: `journal`,
+        audiences: [`sports`, `biomed`, `faculty`],
+        citations: 1,
+        note: `First-author journal study mapping head loading across progressive skill pathways in men's artistic gymnastics.`
+      },
+      {
+        id: `p7`,
+        year: 2025,
+        title: `Implementing Injury Prevention Programs in Youth Community Sports: Relating Intervention Fidelity to Outcomes`,
+        authors: `Romero A., G. A., Moore, J. B., Holcomb, T. D., Marks, M. E., Miles, C. M., Burroughs, K. E., Register-Mihalik, J., Stitzel, J. D., Foley, K. L., Urban, J. E.`,
+        venue: `Biomedical Engineering Society (BMES) Annual Meeting, San Diego, CA (10/2025)`,
+        type: `podium`,
+        audiences: [`biomed`, `faculty`],
+        citations: 0,
+        note: `National BMES podium presentation evaluating 4 youth football teams across Fall 2023 and Fall 2024 COACH seasons.`
+      },
+      {
+        id: `p8`,
+        year: 2025,
+        title: `Evaluating organizational capacity and readiness for injury prevention programs among parents and coaches in youth tackle football`,
+        authors: `Hovermale, R., Moessbauer, M., Marks, M., Holcomb, T., Carter, W., Romero, G., et al.`,
+        venue: `18th Annual Conference on the Science of Dissemination and Implementation`,
+        type: `conference`,
+        audiences: [`faculty`],
+        citations: 0,
+        note: `Co-authored D&I research assessing parent and coach readiness for youth football safety interventions.`
+      },
+      {
+        id: `p9`,
+        year: 2025,
+        title: `Assessing organizational capacity and readiness of youth football organizations to adopt COACH using PRISM`,
+        authors: `Moessbauer, M., Hovermale, R., Marks, M., Holcomb, T., Carter, W., Romero, G., et al.`,
+        venue: `18th Annual Conference on the Science of Dissemination and Implementation`,
+        type: `conference`,
+        audiences: [`faculty`],
+        citations: 0,
+        note: `Co-authored PRISM framework evaluation of organizational adoption facilitators and barriers in youth football.`
+      },
+      {
+        id: `p10`,
+        year: 2024,
+        title: `HEAD KINEMATICS IN ARTISTIC GYMNASTICS`,
+        authors: `Romero Agudelo, G. A., Salem, W., Urban, J. E., Stitzel, J. D., Miles, C. M., Marks, S. Z., et al.`,
+        venue: `Biomedical Engineering (2024)`,
+        type: `conference`,
+        audiences: [`biomed`, `faculty`],
+        citations: 0,
+        note: `Foundational gymnastics head kinematics conference contribution supporting subsequent 2025 journal publications.`
+      },
+      {
+        id: `p11`,
+        year: 2024,
+        title: `Evaluation of Head Kinematics Experienced During Common Skill Progression Pathways in Men's Artistic Gymnastics`,
+        authors: `Romero A., G. A., et al.`,
+        venue: `23rd Annual Graduate Student Research Symposium (05/2024)`,
+        type: `podium`,
+        audiences: [`sports`, `biomed`, `faculty`],
+        citations: 0,
+        note: `Graduate research symposium podium presentation on men's gymnastics progression biomechanics.`
+      },
+      {
+        id: `p12`,
+        year: 2024,
+        title: `Differences in Head Kinematics Experienced During Skills Performed by Women's and Men's Artistic Gymnastics During Common Skills`,
+        authors: `Romero A., G. A., et al.`,
+        venue: `14th Annual Traumatic Brain Injury Conference, Arlington, VA (05/2024)`,
+        type: `podium`,
+        audiences: [`biomed`, `faculty`],
+        citations: 0,
+        note: `National TBI conference podium talk comparing male and female gymnastic head impact loading.`
+      },
+      {
+        id: `p13`,
+        year: 2024,
+        title: `Head Acceleration Exposure During Show Jumping: Measurements of an Olympic-Level Equestrian's Sub-Concussive Head Acceleration Events Throughout the Phases of Jumping`,
+        authors: `Romero A., G. A., et al.`,
+        venue: `7th IOC World Conference on Prevention of Injury and Illness in Sport (03/2024)`,
+        type: `podium`,
+        audiences: [`sports`, `biomed`, `faculty`],
+        citations: 0,
+        note: `International Olympic Committee conference podium presentation quantifying sub-concussive exposure in elite equestrian sport.`
+      },
+      {
+        id: `p14`,
+        year: 2021,
+        title: `Design of a Prosthetic Foot with Passive Actuator`,
+        authors: `Romero Agudelo, G. A., Ruda, E. M., Beleño, R. D. H.`,
+        venue: `2021 IEEE 2nd International Congress of Biomedical Engineering and Bioengineering`,
+        type: `conference`,
+        audiences: [`biomed`, `faculty`],
+        citations: 0,
+        note: `Peer-reviewed IEEE conference paper detailing mechanical design of a passive-actuator transtibial prosthetic foot.`
+      },
+      {
+        id: `p15`,
+        year: 2021,
+        title: `Design of a Transtibial Prosthesis with Mechanical Actuator`,
+        authors: `Romero A., G. A., et al.`,
+        venue: `IEEE International Congress of Biomedical Engineering and Bioengineering (10/2021)`,
+        type: `podium`,
+        audiences: [`biomed`],
+        citations: 0,
+        note: `Oral podium presentation of the undergraduate capstone mechanical prosthetic design.`
+      },
+      {
+        id: `p16`,
+        year: 2021,
+        title: `Diseño de una prótesis transtibial con actuador mecánico`,
+        authors: `Romero Agudelo, G. A., Duarte, A. F., Beleño, R. D. H., Ruda, E. M.`,
+        venue: `Investigaciones Para, 70`,
+        type: `conference`,
+        audiences: [`biomed`],
+        citations: 0,
+        note: `Spanish-language engineering publication documenting mechanical actuator prosthesis design at UMNG.`
+      }
+    ];
+
+    // =========================================================================
+    // INTERACTIVE HANDLERS (Hoisted function declarations)
+    // =========================================================================
+    function setAudienceLens(lens) {
+      if (!LENS_CONTENT[lens]) return;
+      currentLens = lens;
+      var data = LENS_CONTENT[lens];
+
+      var buttons = document.querySelectorAll('.lens-btn');
+      buttons.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.dataset.lens === lens ? 'true' : 'false');
+      });
+
+      var labelEl = document.getElementById('active-lens-label');
+      if (labelEl) labelEl.textContent = `Active: ${data.label}`;
+
+      var standEl = document.getElementById('hero-standfirst');
+      if (standEl) standEl.textContent = data.standfirst;
+
+      var sumEl = document.getElementById('hero-summary');
+      if (sumEl) sumEl.textContent = data.summary;
+
+      var kickerEl = document.getElementById('lens-brief-kicker');
+      if (kickerEl) kickerEl.textContent = data.kicker;
+
+      var titleEl = document.getElementById('lens-brief-title');
+      if (titleEl) titleEl.textContent = data.title;
+
+      var bodyEl = document.getElementById('lens-brief-body');
+      if (bodyEl) bodyEl.textContent = data.body;
+
+      var bulletsEl = document.getElementById('lens-brief-bullets');
+      if (bulletsEl) {
+        bulletsEl.innerHTML = data.bullets.map(function (b) { return `<li>${b}</li>`; }).join('');
+      }
+
+      for (var i = 0; i < 4; i++) {
+        var idx = i + 1;
+        var k = data.kpis[i];
+        var lbl = document.getElementById(`kpi-${idx}-label`);
+        var val = document.getElementById(`kpi-${idx}-val`);
+        var note = document.getElementById(`kpi-${idx}-note`);
+        if (lbl) lbl.textContent = k.label;
+        if (val) val.textContent = k.val;
+        if (note) note.textContent = k.note;
+      }
+
+      var audSelect = document.getElementById('pub-audience');
+      if (audSelect) {
+        audSelect.value = lens;
+      }
+      renderPublications();
+
+      if (data.defaultCase) {
+        selectCaseStudy(data.defaultCase);
+      }
+    }
+
+    function selectCaseStudy(caseId) {
+      var item = CASE_STUDIES[caseId];
+      if (!item) return;
+      currentCaseId = caseId;
+
+      var tabs = document.querySelectorAll('.case-tab');
+      tabs.forEach(function (tab) {
+        tab.setAttribute('aria-selected', tab.dataset.case === caseId ? 'true' : 'false');
+      });
+
+      var panel = document.getElementById('case-detail-panel');
+      if (!panel) return;
+
+      var creditHtml = item.credit.map(function (c) {
+        return `<span class="tag tag-slate">${c}</span>`;
+      }).join('');
+
+      panel.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+          <span class="index-num">${item.index}</span>
+          <span class="tag tag-gold">${item.badge}</span>
+        </div>
+        <h3 style="font-family:var(--font-headline); font-size:1.375rem; line-height:1.2; margin:0 0 var(--space-xs) 0;">${item.title}</h3>
+        <p style="font-family:var(--font-label); font-size:0.75rem; color:var(--on-surface-variant); margin:0 0 var(--space-sm) 0;">
+          TEAM: ${item.collaborators}
+        </p>
+        <div class="tag-row" style="margin-bottom:var(--space-md);" aria-label="CRediT Contribution Roles">
+          ${creditHtml}
+        </div>
+        <div class="case-grid-2col">
+          <div class="case-block">
+            <h4>01 · Problem &amp; Hypothesis</h4>
+            <p>${item.problem}</p>
+          </div>
+          <div class="case-block">
+            <h4>02 · Role &amp; Collaboration</h4>
+            <p>${item.role}</p>
+          </div>
+          <div class="case-block">
+            <h4>03 · Methodology &amp; Solution</h4>
+            <p>${item.solution}</p>
+          </div>
+          <div class="case-block">
+            <h4>04 · Challenges &amp; Trade-Offs</h4>
+            <p>${item.challenges}</p>
+          </div>
+          <div class="case-block">
+            <h4>05 · Empirical &amp; Clinical Impact</h4>
+            <p>${item.impact}</p>
+          </div>
+          <div class="case-block">
+            <h4>06 · Key Learnings</h4>
+            <p>${item.learnings}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateCoachScore() {
+      var planEl = document.getElementById('coach-practice-plan');
+      var contactEl = document.getElementById('coach-alt-contact');
+      var mentorEl = document.getElementById('coach-peer-mentor');
+      var sessEl = document.getElementById('coach-sessions');
+
+      var plan = planEl ? Number(planEl.value) : 2;
+      var contact = contactEl ? Number(contactEl.value) : 2;
+      var mentor = mentorEl ? Number(mentorEl.value) : 1;
+      var sessions = sessEl ? Math.max(1, Math.min(5, Number(sessEl.value) || 1)) : 3;
+
+      var dailySum = plan + contact + mentor;
+      var weeklySum = dailySum * sessions;
+      var weeklyMax = 6 * sessions;
+      var pct = Math.round((weeklySum / weeklyMax) * 1000) / 10;
+
+      var outEl = document.getElementById('coach-score-output');
+      var detEl = document.getElementById('coach-score-detail');
+      var barEl = document.getElementById('coach-score-bar');
+      var stEl = document.getElementById('coach-score-status');
+
+      if (outEl) outEl.textContent = `${pct.toFixed(1)}%`;
+      if (detEl) detEl.textContent = `${weeklySum} / ${weeklyMax} pts`;
+      if (barEl) barEl.style.width = `${pct}%`;
+
+      if (stEl) {
+        if (pct >= 80) {
+          stEl.textContent = `High Fidelity Band`;
+          stEl.className = `tag tag-pine`;
+        } else if (pct >= 50) {
+          stEl.textContent = `Partial Fidelity (Barrier Risk)`;
+          stEl.className = `tag`;
+        } else {
+          stEl.textContent = `Low Fidelity (Intervention Gap)`;
+          stEl.className = `tag`;
+        }
+      }
+    }
+
+    function togglePubCitation(pubId) {
+      expandedPubId = (expandedPubId === pubId) ? null : pubId;
+      renderPublications();
+    }
+
+    function renderPublications() {
+      var searchEl = document.getElementById('pub-search');
+      var typeEl = document.getElementById('pub-type');
+      var audEl = document.getElementById('pub-audience');
+      var sortEl = document.getElementById('pub-sort');
+      var tbody = document.getElementById('pub-tbody');
+      var badge = document.getElementById('pub-count-badge');
+
+      if (!tbody) return;
+
+      var q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      var typeFilter = typeEl ? typeEl.value : 'all';
+      var audFilter = audEl ? audEl.value : 'all';
+      var sortMode = sortEl ? sortEl.value : 'year-desc';
+
+      var filtered = PUBLICATIONS.filter(function (p) {
+        if (typeFilter !== 'all' && p.type !== typeFilter) return false;
+        if (audFilter !== 'all' && p.audiences.indexOf(audFilter) === -1) return false;
+        if (q) {
+          var hay = `${p.title} ${p.venue} ${p.authors} ${p.note}`.toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      filtered.sort(function (a, b) {
+        if (sortMode === 'citations-desc') {
+          if (b.citations !== a.citations) return b.citations - a.citations;
+          return b.year - a.year;
+        }
+        if (sortMode === 'title-asc') {
+          return a.title.localeCompare(b.title);
+        }
+        if (b.year !== a.year) return b.year - a.year;
+        return b.citations - a.citations;
+      });
+
+      if (badge) {
+        badge.textContent = `Showing ${filtered.length} of ${PUBLICATIONS.length} records`;
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" style="text-align:center; padding:var(--space-xl); color:var(--on-surface-variant);">
+              No publications or presentations match the current filters. Reset the search box or audience track to view all 16 records.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      var typeLabelMap = {
+        journal: `Journal Article`,
+        conference: `Conference Paper`,
+        podium: `Podium Talk`
+      };
+      var audLabelMap = {
+        sports: `Sports ML`,
+        biomed: `Bio R&D`,
+        faculty: `Faculty`
+      };
+
+      tbody.innerHTML = filtered.map(function (p) {
+        var audTags = p.audiences.map(function (a) {
+          var cls = (a === currentLens) ? `tag tag-gold` : `tag tag-slate`;
+          return `<span class="${cls}">${audLabelMap[a]}</span>`;
+        }).join(' ');
+
+        var isExpanded = expandedPubId === p.id;
+        var drawerHtml = isExpanded ? `
+          <div class="pub-citation-drawer">
+            <div><strong>Citation:</strong> ${p.authors} (${p.year}). <em>${p.title}</em>. ${p.venue}.</div>
+            <div style="margin-top:var(--space-xs); color:var(--on-surface-variant);">${p.note}</div>
+            <div style="margin-top:var(--space-sm);">
+              <button type="button" class="btn btn-secondary" style="min-height:36px; padding:var(--space-xs) var(--space-sm); font-size:0.75rem;" onclick="copyText('${p.id}')">Copy Full Citation</button>
+            </div>
+          </div>
+        ` : '';
+
+        return `
+          <tr>
+            <td class="pub-num">${p.year}</td>
+            <td>
+              <button type="button" class="pub-title-btn" aria-expanded="${isExpanded ? 'true' : 'false'}" onclick="togglePubCitation('${p.id}')">${p.title}</button>
+              <div style="font-size:0.8125rem; color:var(--on-surface-variant); margin-top:2px;">${p.venue}</div>
+              ${drawerHtml}
+            </td>
+            <td><span class="tag">${typeLabelMap[p.type]}</span></td>
+            <td><div class="tag-row">${audTags}</div></td>
+            <td class="pub-num">${p.citations > 0 ? p.citations : '—'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function setCopyStatus(msg) {
+      var el = document.getElementById('copy-status');
+      if (!el) return;
+      el.textContent = msg;
+      setTimeout(function () {
+        if (el.textContent === msg) el.textContent = '';
+      }, 3200);
+    }
+
+    function fallbackCopy(str, statusMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(str).then(function () {
+          setCopyStatus(statusMsg);
+        }).catch(function () {
+          setCopyStatus(statusMsg);
+        });
+      } else {
+        setCopyStatus(statusMsg);
+      }
+    }
+
+    function copyEmail() {
+      fallbackCopy(`romerito68@gmail.com`, `Copied romerito68@gmail.com`);
+    }
+
+    function copyAudienceBrief() {
+      var data = LENS_CONTENT[currentLens] || LENS_CONTENT.all;
+      var text = `Giovanny Alexander Romero Agudelo | Ph.D. Candidate (Expected April 2027, VT–WFU SBES) | romerito68@gmail.com\nTrack: ${data.label}\n${data.standfirst}\n${data.body}`;
+      fallbackCopy(text, `Copied ${data.label} brief`);
+    }
+
+    function copyText(pubId) {
+      var found = PUBLICATIONS.find(function (p) { return p.id === pubId; });
+      if (!found) return;
+      var cit = `${found.authors} (${found.year}). ${found.title}. ${found.venue}.`;
+      fallbackCopy(cit, `Citation copied to clipboard`);
+    }
+
+    // =========================================================================
+    // CHARTS (Chart.js reading tokens from :root)
+    // =========================================================================
+    function initCharts() {
+      if (typeof Chart === 'undefined') return;
+      var styles = getComputedStyle(document.documentElement);
+      var c1 = styles.getPropertyValue('--data-1').trim() || '#1f4e5f';
+      var c2 = styles.getPropertyValue('--data-2').trim() || '#d99000';
+      var c3 = styles.getPropertyValue('--data-3').trim() || '#2b6e52';
+      var gridCol = styles.getPropertyValue('--outline-variant').trim() || '#dedad0';
+      var textCol = styles.getPropertyValue('--on-surface-variant').trim() || '#56585c';
+      var monoFont = styles.getPropertyValue('--font-label').trim() || 'monospace';
+
+      var outputCtx = document.getElementById('outputChart');
+      if (outputCtx) {
+        new Chart(outputCtx, {
+          type: 'bar',
+          data: {
+            labels: ['2021', '2022', '2023', '2024', '2025', '2026'],
+            datasets: [
+              {
+                label: 'Peer-Reviewed Journal Articles',
+                data: [0, 0, 0, 0, 2, 2],
+                backgroundColor: c1
+              },
+              {
+                label: 'Conference Papers & Abstracts',
+                data: [2, 0, 0, 1, 2, 0],
+                backgroundColor: c2
+              },
+              {
+                label: 'Podium Presentations',
+                data: [1, 0, 0, 3, 1, 2],
+                backgroundColor: c3
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: {
+                stacked: true,
+                grid: { display: false },
+                ticks: { color: textCol, font: { family: monoFont, size: 11 } }
+              },
+              y: {
+                stacked: true,
+                beginAtZero: true,
+                ticks: { stepSize: 1, color: textCol, font: { family: monoFont, size: 11 } },
+                grid: { color: gridCol }
+              }
+            },
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { color: textCol, boxWidth: 12, font: { size: 11 } }
+              }
+            }
+          }
+        });
+      }
+
+      var cohortCtx = document.getElementById('cohortChart');
+      if (cohortCtx) {
+        new Chart(cohortCtx, {
+          type: 'bar',
+          data: {
+            labels: ['2021 13U', '2021 12U', '2022 13U', '2023 12U', '2023 13U', '2024 11U', '2024 12U'],
+            datasets: [
+              {
+                label: 'Athletes Instrumented (iMG)',
+                data: [17, 18, 14, 14, 21, 15, 16],
+                backgroundColor: [
+                  c1, c1, c1,
+                  c2, c2, c2, c2
+                ]
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: textCol, font: { family: monoFont, size: 10 } }
+              },
+              y: {
+                beginAtZero: true,
+                ticks: { stepSize: 5, color: textCol, font: { family: monoFont, size: 10 } },
+                grid: { color: gridCol }
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  afterLabel: function (ctx) {
+                    return ctx.dataIndex < 3 ? 'Group: Control Team (2021–2022)' : 'Group: COACH Intervention (2023–2024)';
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // Boot
+    document.addEventListener('DOMContentLoaded', function () {
+      selectCaseStudy('ml-hae');
+      updateCoachScore();
+      renderPublications();
+      initCharts();
+    });
+  </script>
+</body>
+</html>
